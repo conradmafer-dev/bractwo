@@ -1,14 +1,14 @@
 {
   "/blog/gry-mmorpg-na-telefon-android": {
     "path": "/pt-br/blog/melhores-mmorpg-para-celular-android",
-    "title": "Melhores MMORPGs para celular Android por estilo de jogo",
-    "description": "Compare Albion Online, Broken Ranks, RuneScape e OSRS no Android. Veja os idiomas, o combate, o espaço necessário e como continuar com o mesmo personagem no PC.",
-    "name": "Melhores MMORPGs para celular: qual jogar no Android?",
+    "title": "Melhores MMORPGs para Android: quatro jogos comparados",
+    "description": "Compare quatro MMORPGs para Android: idiomas, controles, RAM, espaço e progresso no PC. Escolha entre Albion Online, Broken Ranks, RuneScape e OSRS.",
+    "name": "Melhores MMORPGs para Android: qual jogar no celular?",
     "category": "MMORPGs para Android",
     "image_alt": "Um aventureiro de Albion Online usa uma picareta em um veio de minério brilhante",
     "card_kicker": "MMORPGs para Android",
     "card_description": "Confira o combate, os idiomas, o espaço necessário e como continuar no PC com o mesmo personagem.",
-    "modified_date": "2026-11-28"
+    "modified_date": "2026-12-02"
   },
   "/blog": {
     "path": "/pt-br/blog",
@@ -18,15 +18,15 @@
     "modified_date": "2026-11-28"
   },
   "/blog/vampir-swiat-klasy-mechaniki": {
-    "title": "best class in vampir — qual classe escolher para PvE e PvP",
-    "description": "Comece de Carnage, escolha Bloodstained para um PvE defensivo ou considere Akasha para o PvP corpo a corpo. Compare as cinco classes de VAMPIR.",
-    "name": "best class in vampir — qual classe escolher para PvE e PvP?",
+    "title": "Melhor classe no VAMPIR para PvE e PvP | best class in vampir",
+    "description": "Escolha a melhor classe no VAMPIR para seu estilo: Carnage à distância, Bloodstained no PvE defensivo ou Akasha no PvP. Compare as cinco classes.",
+    "name": "Melhor classe no VAMPIR para PvE e PvP — best class in vampir",
     "category": "VAMPIR · Guia de classes",
     "image_alt": "Viajante de capa diante de arcos góticos sob uma lua vermelha",
     "card_kicker": "VAMPIR · Classes e progressão",
     "card_description": "Veja qual classe combina com seu primeiro personagem, com o PvE solo e com o PvP. O guia compara as cinco opções.",
     "path": "/pt-br/blog/vampir-melhor-classe-pve-pvp",
-    "modified_date": "2026-11-26"
+    "modified_date": "2026-12-02"
   },
   "/blog/vampir-premiera-polska-pobieranie-wymagania": {
     "title": "Como baixar VAMPIR no PC, Android e iOS — requisitos",
@@ -37,29 +37,29 @@
     "card_kicker": "VAMPIR · Download",
     "card_description": "Links oficiais para baixar VAMPIR, requisitos mínimos para PC e celular e idiomas da versão global.",
     "path": "/pt-br/blog/vampir-download-requisitos-pc-android-ios",
-    "modified_date": "2026-11-26"
+    "modified_date": "2026-12-02"
   },
   "/blog/runescape-pluginy-hub-quest-helper": {
-    "title": "Plugin Hub de RuneScape 3 — como instalar e ativar plugins",
-    "description": "Saiba como abrir o Plugin Hub de RuneScape 3 e instalar e ativar plugins em Manage. Veja as capturas oficiais, Quest Helper e Clue Trainer.",
-    "name": "Plugin Hub de RS3 — como instalar e ativar plugins",
+    "title": "Plugins de RuneScape 3: instalação e Quest Helper no PC",
+    "description": "Instale plugins de RuneScape 3 no PC, confira as permissões em Manage e abra Quest Helper. Guia com capturas oficiais, passos e soluções para erros.",
+    "name": "Como instalar plugins no RuneScape 3 e usar Quest Helper",
     "category": "RuneScape · Interface e missões",
     "image_alt": "Cinco ferramentas de latão e cristal ligadas sobre um mapa de fantasia com marcadores verdes luminosos",
     "card_kicker": "RS3 · Guia de plugins",
     "card_description": "Aprenda a abrir o Plugin Hub, conferir permissões e encontrar Quest Helper ou Clue Trainer com capturas oficiais.",
     "path": "/pt-br/blog/runescape-3-plugin-hub-instalar-ativar",
-    "modified_date": "2026-11-26"
+    "modified_date": "2026-12-02"
   },
   "/blog/runescape-3-czy-osrs-od-czego-zaczac": {
-    "title": "RuneScape 3 ou OSRS — qual escolher e como começar",
-    "description": "RS3 ou OSRS? Descubra onde está seu personagem antigo, o que a assinatura inclui e como experimentar a mesma missão gratuita em Lumbridge nos dois jogos.",
-    "name": "RuneScape 3 ou Old School RuneScape — qual vale a pena jogar?",
+    "title": "RuneScape 3 ou Old School: qual jogo escolher?",
+    "description": "Compare RuneScape 3 e Old School por combate, progresso, assinatura e jogo no celular. Encontre seu personagem antigo ou teste os dois com Cook’s Assistant.",
+    "name": "RuneScape 3 ou Old School RuneScape: qual escolher?",
     "category": "RuneScape · Comparação e primeiros passos",
     "image_alt": "Aventureiro numa encruzilhada entre uma cidade medieval e um reino mágico",
     "card_kicker": "RuneScape · Comparação",
     "card_description": "Encontre seu personagem antigo e compare os dois jogos fazendo a mesma missão gratuita em Lumbridge.",
     "path": "/pt-br/blog/runescape-3-vs-osrs-qual-jogar",
-    "modified_date": "2026-11-28"
+    "modified_date": "2026-12-02"
   },
   "/blog/osrs-fractured-archive-raid-poradnik": {
     "title": "Guia de The Fractured Archive no OSRS — requisitos e recompensas",
