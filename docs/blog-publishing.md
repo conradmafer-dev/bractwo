@@ -22,6 +22,14 @@ Each published version has a canonical URL, server-rendered text, `Content-Langu
 
 [Google Search Central guidance on localized pages](https://developers.google.com/search/docs/specialty/international/localized-versions)
 
+## Shared dropdown navigation
+
+The public header includes a native `details`/`summary` menu on the landing page, blog indexes and guides. It works without JavaScript; all guide links are present in the server-rendered HTML. JavaScript adds dismissal with Escape, an outside click or focus leaving the menu.
+
+Curated guide groups and short labels live in `PUBLIC_MENU_GROUPS` and `PUBLIC_MENU_LABELS` in `server/seo.py`. Each canonical Polish entry is resolved through `BLOG_LANGUAGE_PATHS`; only published versions in the current language are shown. Keep labels translated in PL, EN, ES and PT-BR when adding an entry. Empty groups are omitted, so untranslated D&D guides do not appear in the Spanish and Portuguese menus.
+
+Dropdown navigation is separate from the existing `BreadcrumbList` structured data. It does not create another Search Console enhancement type or add new indexable URLs.
+
 ## Bing Webmaster Tools
 
 The home page includes the `msvalidate.01` meta tag used to verify this site in Bing Webmaster Tools. Preserve it when editing `web/index.html`; Google verification remains configured separately. Submit [the XML sitemap](https://bractwo.up.railway.app/sitemap.xml) in Bing Webmaster Tools and check its processing status and last read date.

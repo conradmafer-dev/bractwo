@@ -746,6 +746,92 @@ def render_index(template, config):
     return render_page(template, config, HOME_PAGE)
 
 
+PUBLIC_MENU_GROUPS = (
+    ("runescape", (
+        ("rs_versions", "/blog/runescape-3-czy-osrs-od-czego-zaczac"),
+        ("rs_plugins", "/blog/runescape-pluginy-hub-quest-helper"),
+    )),
+    ("vampir", (
+        ("vampir_classes", "/blog/vampir-swiat-klasy-mechaniki"),
+        ("vampir_download", "/blog/vampir-premiera-polska-pobieranie-wymagania"),
+    )),
+    ("mobile", (
+        ("android", "/blog/gry-mmorpg-na-telefon-android"),
+    )),
+    ("dnd", (
+        ("dnd_online", "/blog/dnd-online"),
+        ("dnd_combat", "/blog/walka-k20"),
+        ("dnd_magic", "/blog/magia-kregi-czarow"),
+        ("dnd_feats", "/blog/atuty-rozwoj-postaci"),
+    )),
+)
+
+PUBLIC_MENU_LABELS = {
+    "pl": {
+        "toggle": "Menu", "title": "Poradniki i tematy", "all": "Wszystkie artykuły",
+        "runescape": "RuneScape", "vampir": "VAMPIR", "mobile": "MMORPG na telefon", "dnd": "D&D",
+        "rs_versions": "RS3 czy OSRS?", "rs_plugins": "Plugin Hub i Quest Helper",
+        "vampir_classes": "Klasy — PvE i PvP", "vampir_download": "Pobieranie i wymagania",
+        "android": "MMORPG na Androida", "dnd_online": "Jak grać w D&D online",
+        "dnd_combat": "Walka i rzuty k20", "dnd_magic": "Magia i kręgi czarów",
+        "dnd_feats": "Atuty i rozwój postaci",
+    },
+    "en": {
+        "toggle": "Menu", "title": "Guides and topics", "all": "All articles",
+        "runescape": "RuneScape", "vampir": "VAMPIR", "mobile": "Mobile MMORPGs", "dnd": "D&D",
+        "rs_versions": "RS3 or OSRS?", "rs_plugins": "Plugin Hub and Quest Helper",
+        "vampir_classes": "Classes — PvE and PvP", "vampir_download": "Download and requirements",
+        "android": "MMORPGs for Android", "dnd_online": "How to play D&D online",
+        "dnd_combat": "Combat and d20 rolls", "dnd_magic": "Magic and spell levels",
+        "dnd_feats": "Feats and character progression",
+    },
+    "es": {
+        "toggle": "Menú", "title": "Guías y temas", "all": "Todos los artículos",
+        "runescape": "RuneScape", "vampir": "VAMPIR", "mobile": "MMORPG para móvil", "dnd": "D&D",
+        "rs_versions": "¿RS3 u OSRS?", "rs_plugins": "Plugin Hub y Quest Helper",
+        "vampir_classes": "Clases — PvE y PvP", "vampir_download": "Descarga y requisitos",
+        "android": "MMORPG para Android", "dnd_online": "Cómo jugar D&D online",
+        "dnd_combat": "Combate y tiradas de d20", "dnd_magic": "Magia y niveles de conjuro",
+        "dnd_feats": "Dotes y progresión del personaje",
+    },
+    "pt-BR": {
+        "toggle": "Menu", "title": "Guias e temas", "all": "Todos os artigos",
+        "runescape": "RuneScape", "vampir": "VAMPIR", "mobile": "MMORPG para celular", "dnd": "D&D",
+        "rs_versions": "RS3 ou OSRS?", "rs_plugins": "Plugin Hub e Quest Helper",
+        "vampir_classes": "Classes — PvE e PvP", "vampir_download": "Download e requisitos",
+        "android": "MMORPG para Android", "dnd_online": "Como jogar D&D online",
+        "dnd_combat": "Combate e testes de d20", "dnd_magic": "Magia e círculos de magia",
+        "dnd_feats": "Talentos e evolução do personagem",
+    },
+}
+
+
+def public_menu(page, blog_path):
+    """Keep every destination in the HTML, using only published local versions."""
+    labels = PUBLIC_MENU_LABELS[page.language]
+    groups = []
+    for group, entries in PUBLIC_MENU_GROUPS:
+        links = []
+        for label, original_path in entries:
+            path = BLOG_LANGUAGE_PATHS.get(original_path, {}).get(page.language)
+            if not path:
+                continue
+            current = ' aria-current="page"' if page.path == path else ""
+            links.append(f'<li><a href="{escape(path, quote=True)}"{current}>{escape(labels[label])}</a></li>')
+        if links:
+            groups.append('<div class="public-header__menu-group">'
+                          f'<p class="public-header__menu-group-title">{escape(labels[group])}</p>'
+                          '<ul>' + "".join(links) + '</ul></div>')
+    return f'''<details class="public-header__menu" data-public-menu>
+    <summary class="public-header__menu-toggle"><span>{escape(labels["toggle"])}</span><svg class="public-header__menu-chevron" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+    <div class="public-header__menu-panel">
+      <p class="public-header__menu-title">{escape(labels["title"])}</p>
+      <div class="public-header__menu-groups">{"".join(groups)}</div>
+      <a class="public-header__menu-all" href="{escape(blog_path, quote=True)}">{escape(labels["all"])}</a>
+    </div>
+  </details>'''
+
+
 def public_header(page):
     """One public navigation bar for the landing page, blog and guides."""
     language = PUBLIC_LANGUAGES[page.language]
@@ -763,7 +849,7 @@ def public_header(page):
                            + "".join(links) + "</span>")
     return f'''<header class="public-header">
   <a class="public-header__brand" href="/" aria-label="{language.home_label}"><svg viewBox="0 0 36 44" width="30" height="38" aria-hidden="true"><path d="M18 2 33 9v13c0 9-8 16-15 20C11 38 3 31 3 22V9Z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M18 8v25m-7-9h14m-11 9h8m-8-18 4-7 4 7" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span>BRACTWO<small>KRAIN</small></span></a>
-  <nav class="public-header__nav" aria-label="{language.navigation_label}"><a href="{blog_path}"{blog_current}>{language.blog_label}</a>{language_switch}</nav>
+  <nav class="public-header__nav" aria-label="{language.navigation_label}"><a href="{blog_path}"{blog_current}>{language.blog_label}</a>{public_menu(page, blog_path)}{language_switch}</nav>
   <p class="public-header__count" data-character-count hidden><strong data-character-count-value></strong><span data-character-count-label>{language.count_label}</span></p>
 </header>'''
 
@@ -778,8 +864,8 @@ def render_page(template, config, page):
         html = html.replace("</article>", latest_link + "</article>", 1)
     if HEADER_MARKER in html:
         html = html.replace(HEADER_MARKER, public_header(page), 1)
-        assets = ('  <link rel="stylesheet" href="/public-header.css?v=20261018">\n'
-                  '  <script src="/public-header.js?v=20261126" defer></script>\n')
+        assets = ('  <link rel="stylesheet" href="/public-header.css?v=20261205">\n'
+                  '  <script src="/public-header.js?v=20261205" defer></script>\n')
         html = html.replace("</head>", assets + "</head>", 1)
     return html
 
