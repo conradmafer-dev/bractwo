@@ -5,6 +5,7 @@
   padding: 0 44px;
 }
 :is(.public-content, #authScreen) .public-header {
+  position: relative;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   grid-template-areas: "brand nav count";
@@ -30,13 +31,84 @@
 .public-header__brand svg { flex: 0 0 auto; }
 .public-header__brand > span { font: 14px/1.15 Georgia, "Times New Roman", serif; letter-spacing: 2px; }
 .public-header__brand small { display: block; margin-top: 5px; font: 10px/1.1 system-ui, sans-serif; letter-spacing: 4px; }
-.public-header__nav { grid-area: nav; display: flex; align-items: center; justify-content: flex-start; gap: 22px; min-width: 0; }
+.public-header__nav { grid-area: nav; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 4px 22px; min-width: 0; }
 :is(.public-content, #authScreen) .public-header__nav a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 0; color: #c5cdbf; white-space: nowrap; }
 :is(.public-content, #authScreen) .public-header__nav a:hover,
 :is(.public-content, #authScreen) .public-header__nav a[aria-current] { color: #f6deb1; }
-.public-header__languages { display: inline-flex; align-items: center; gap: 4px; padding-left: 14px; border-left: 1px solid #bdc7a829; font-size: 12px; letter-spacing: .04em; }
+.public-header__languages { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 4px; margin-left: auto; padding-left: 14px; border-left: 1px solid #bdc7a829; font-size: 12px; letter-spacing: .04em; }
 :is(.public-content, #authScreen) .public-header__languages a { min-width: 36px; padding: 8px 4px; }
 :is(.public-content, #authScreen) .public-header__languages a[aria-current] { text-decoration: underline; text-underline-offset: 4px; }
+.public-header__menu { position: relative; flex: 0 0 auto; }
+:is(.public-content, #authScreen) .public-header__menu-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid #bdc7a847;
+  border-radius: 7px;
+  background: #193329;
+  color: #e2c38a;
+  font: inherit;
+  line-height: 1.25;
+  list-style: none;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.public-header__menu-toggle::-webkit-details-marker { display: none; }
+.public-header__menu-toggle::marker { content: ""; }
+:is(.public-content, #authScreen) .public-header__menu-toggle:hover,
+:is(.public-content, #authScreen) .public-header__menu[open] > .public-header__menu-toggle {
+  background: #284537;
+  border-color: #e2c38a;
+  color: #f6deb1;
+}
+:is(.public-content, #authScreen) .public-header__menu-toggle:focus-visible { outline: 2px solid #e2c38a; outline-offset: 3px; }
+.public-header__menu-chevron { display: block; flex: 0 0 auto; width: 12px; height: 12px; }
+.public-header__menu[open] .public-header__menu-chevron { transform: rotate(180deg); }
+.public-header__menu-panel {
+  position: absolute;
+  z-index: 40;
+  top: calc(100% + 10px);
+  left: 0;
+  width: min(36rem, calc(100vw - 48px));
+  max-height: min(36rem, 70vh);
+  max-height: min(36rem, 70dvh);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 16px;
+  border: 1px solid #bdc7a859;
+  border-radius: 10px;
+  background: #10251d;
+  box-shadow: 0 18px 42px #0008;
+  color: #c5cdbf;
+}
+.public-header__menu:not([open]) .public-header__menu-panel { display: none; }
+:is(.public-content, #authScreen) .public-header__menu-title { margin: 0 0 14px; color: #f6deb1; font-size: 14px; font-weight: 650; line-height: 1.5; }
+.public-header__menu-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.public-header__menu-group { min-width: 0; }
+:is(.public-content, #authScreen) .public-header__menu-group-title { margin: 0 0 4px; color: #e2c38a; font-size: 11px; font-weight: 700; line-height: 1.5; letter-spacing: .06em; text-transform: uppercase; }
+.public-header__menu-group ul { list-style: none; margin: 0; padding: 0; }
+.public-header__menu-group li { margin: 0; padding: 0; }
+:is(.public-content, #authScreen) .public-header__menu-panel a {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 44px;
+  min-width: 0;
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  line-height: 1.45;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+:is(.public-content, #authScreen) .public-header__menu-panel a:hover,
+:is(.public-content, #authScreen) .public-header__menu-panel a[aria-current] { background: #263d2d; color: #f6deb1; }
+:is(.public-content, #authScreen) .public-header__menu-panel a:focus-visible { outline-offset: -2px; }
+:is(.public-content, #authScreen) a.public-header__menu-all { margin-top: 14px; border-top: 1px solid #bdc7a829; border-radius: 0 0 6px 6px; color: #e2c38a; font-weight: 600; }
 :is(.public-content, #authScreen) .public-header__count {
   grid-area: count;
   margin: 0;
@@ -53,10 +125,15 @@
 @media (max-width: 1000px) {
   .shell.public-shell, #authScreen .public-shell { padding: 0 24px; }
   :is(.public-content, #authScreen) .public-header { gap: 18px; }
+  .public-header__menu { position: static; }
+  .public-header__menu-panel { top: calc(100% - 1px); right: 0; width: auto; }
 }
 @media (max-width: 600px) {
   .shell.public-shell, #authScreen .public-shell { padding: 0 20px; }
   :is(.public-content, #authScreen) .public-header { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "brand count" "nav nav"; gap: 10px 12px; min-height: 0; padding: 14px 0 12px; }
   :is(.public-content, #authScreen) .public-header__brand { gap: 9px; }
   .public-header__brand svg { width: 28px; height: 36px; }
+  .public-header__nav { gap: 4px 12px; }
+  .public-header__menu-panel { padding: 12px; }
+  .public-header__menu-groups { grid-template-columns: minmax(0, 1fr); gap: 12px; }
 }
