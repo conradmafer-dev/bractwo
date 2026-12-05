@@ -16,6 +16,11 @@ from pathlib import Path
 import re
 from urllib.parse import urlsplit
 
+if __package__:
+    from .blog_video import VIDEO_MARKER, render_video_section, video_nodes
+else:
+    from blog_video import VIDEO_MARKER, render_video_section, video_nodes
+
 
 DEFAULT_ORIGIN = "https://bractwo.up.railway.app"
 TITLE = "Bractwo Krain — polskie MMORPG z mechaniką D&D"
@@ -56,6 +61,7 @@ class PublicPage:
     image: PageImage | None = None
     modified_date: str | None = None
     language: str = "pl"
+    video_group: str | None = None
 
 
 @dataclass(frozen=True)
@@ -255,7 +261,8 @@ NEWS_ARTICLES = (
         "VAMPIR: najlepsza klasa do PvE i PvP — best class in vampir",
         "Carnage na start, Bloodstained do defensywnego PvE czy Akasha do walki PvP w zwarciu? Porównaj pięć klas VAMPIR i dobierz styl gry do swojego celu.",
         "VAMPIR: najlepsza klasa do PvE i PvP — best class in vampir",
-        published_date="2026-10-22", modified_date="2026-12-02", category="VAMPIR · Poradnik klas", article_kind="NewsArticle",
+        published_date="2026-10-22", modified_date="2026-12-05", category="VAMPIR · Poradnik klas", article_kind="NewsArticle",
+        video_group="vampir_classes",
         image=PageImage("/assets/blog/vampir-class-choice-1200.webp",
                         "Podróżnik w płaszczu przed gotyckimi arkadami pod czerwonym księżycem", 1200, 675),
     ),
@@ -264,7 +271,8 @@ NEWS_ARTICLES = (
         "RuneScape 3 czy OSRS? Różnice i poradnik na start",
         "RuneScape 3 czy OSRS? Porównaj walkę, postęp, grę na telefonie i abonament. Znajdź dawną postać i wypróbuj to samo darmowe zadanie w obu grach.",
         "RuneScape 3 czy Old School RuneScape? Różnice i od czego zacząć",
-        published_date="2026-10-22", modified_date="2026-12-02", category="RuneScape · Porównanie", article_kind="Article",
+        published_date="2026-10-22", modified_date="2026-12-05", category="RuneScape · Porównanie", article_kind="Article",
+        video_group="runescape_return",
         image=PageImage("/assets/blog/runescape-rs3-osrs-crossroads-1200.webp",
                         "Podróżnik na rozstaju dróg prowadzących do średniowiecznego miasta i magicznej krainy", 1200, 675),
     ),
@@ -733,6 +741,10 @@ def metadata_head(config, page=HOME_PAGE):
                 "@type": page.article_kind, "@id": original_url + "#article",
                 "url": original_url, "inLanguage": "pl-PL",
             }
+        videos = video_nodes(page.video_group, page.language, canonical)
+        if videos:
+            article["video"] = [{"@id": video["@id"]} for video in videos]
+            structured["@graph"].extend(videos)
         structured["@graph"].append(article)
     # A JSON script remains safe even if future editable text contains </script>.
     payload = json.dumps(structured, ensure_ascii=False, separators=(",", ":"))
@@ -856,6 +868,9 @@ def public_header(page):
 
 def render_page(template, config, page):
     """Use the same document for visitors, previews and search engine crawlers."""
+    if page.video_group and template.count(VIDEO_MARKER) != 1:
+        raise ValueError(f"Missing visible video section for {page.path}")
+    template = template.replace(VIDEO_MARKER, render_video_section(page.video_group, page.language))
     html = template.replace(HEAD_MARKER, metadata_head(config, page), 1)
     blog_path = BLOG_INDEXES.get(page.language, BLOG_PAGE).path
     if page.published_date and page.path.startswith(blog_path + "/"):
