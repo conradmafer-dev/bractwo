@@ -17,6 +17,7 @@ from typing import Mapping
 
 from aiohttp import web
 from server.server import create_app
+from server.indexnow import attach_indexnow
 from server.world_content import VERSION
 
 ROOT = Path(__file__).resolve().parent
@@ -160,6 +161,7 @@ def main() -> int:
         with exclusive_database(config.database):
             backup_existing_database(config.database)
             app = create_app(str(config.database))
+            attach_indexnow(app, config.database)
             app.middlewares.append(readiness)
             app.on_shutdown.append(graceful_shutdown)
             LOG.info("Bractwo Krain %s | 0.0.0.0:%d | baza: %s", VERSION, config.port, config.database)

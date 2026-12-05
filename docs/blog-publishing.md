@@ -44,8 +44,14 @@ The home page includes the `msvalidate.01` meta tag used to verify this site in 
 
 ## IndexNow notifications
 
-The public file `/feedf4e5396d4f7f890cd2146555ebc6.txt` verifies this host for the blog's OpenSEO project. Keep the file available at that exact root path; it contains the public IndexNow key, not a private credential.
+The public file `/feedf4e5396d4f7f890cd2146555ebc6.txt` verifies this host for IndexNow, including the blog's existing OpenSEO project. Keep the file available at that exact root path; it contains the public IndexNow key, not a private credential.
 
-After deploying a real addition, content update, redirect or removal, submit the affected canonical URLs through IndexNow in the blog's OpenSEO project. Check the live URLs before submission and record the result. The key file alone does not automate submissions, and an accepted notification does not guarantee indexing. Google does not use IndexNow.
+New and changed blog articles can be submitted automatically by the opt-in worker in `server/indexnow.py`, started only by the production launcher `run.py`. It uses the published article registry in all four languages and submits their canonical URLs directly to `https://api.indexnow.org/indexnow`. It checks the public key and each live page before sending, compares the live content with the deployed article, and records the result on the persistent volume. Do not also submit the same updates manually through OpenSEO.
 
-Use the sitemap with accurate `lastmod` values for changes made before IndexNow was enabled. Do not resubmit unchanged pages or change article dates just to trigger a notification. See the [official IndexNow FAQ](https://www.indexnow.org/faq).
+The worker is disabled unless `INDEXNOW_ENABLED=1` and all production checks pass. **Obtain the owner's explicit approval before deploying or activating this change.** Preparing the code, running tests and viewing the dry run do not enable notifications. The initial plan contains the eight RuneScape and VAMPIR versions updated on 5 December 2026; older unchanged articles form the baseline and are not submitted in bulk.
+
+Before a publication, run `python -m server.indexnow --dry-run` to review the candidate URLs and `python -m unittest tests.test_indexnow tests.test_seo`. The dry run makes no HTTP requests and does not write state. After deployment, review the worker log and persistent status as described in [IndexNow automation](indexnow-automation.md).
+
+Only substantive article or article-metadata changes create a new notification. Shared menus, CSS/JavaScript, formatting and editorial-date-only changes do not. Keep article dates and sitemap `lastmod` accurate; do not change them merely to trigger a notification. An accepted notification does not guarantee indexing, and Google does not use IndexNow.
+
+Redirects, removals and pages outside the blog-article registry remain a separate manual workflow: verify the intended public response, submit the affected canonical URLs through the blog's OpenSEO project and record the result. A temporary 404 is not treated as an automatic removal. Use the sitemap for unchanged older pages. See the [official IndexNow documentation](https://www.indexnow.org/documentation) and [FAQ](https://www.indexnow.org/faq).
