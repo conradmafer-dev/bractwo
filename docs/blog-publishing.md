@@ -21,3 +21,15 @@ New posts are published together in Polish (`pl`), English (`en`), Spanish (`es`
 Each published version has a canonical URL, server-rendered text, `Content-Language`, HTML `lang`, Open Graph labels and structured data in its own language. Reciprocal `hreflang` annotations and the visible language switch list the versions available for that article. The sitemap includes their canonical URLs. Spanish uses the language code `es` for readers across regions, while Brazilian Portuguese uses `pt-BR`.
 
 [Google Search Central guidance on localized pages](https://developers.google.com/search/docs/specialty/international/localized-versions)
+
+## Bing Webmaster Tools
+
+The home page includes the `msvalidate.01` meta tag used to verify this site in Bing Webmaster Tools. Preserve it when editing `web/index.html`; Google verification remains configured separately. Submit [the XML sitemap](https://bractwo.up.railway.app/sitemap.xml) in Bing Webmaster Tools and check its processing status and last read date.
+
+## IndexNow notifications
+
+The public file `/feedf4e5396d4f7f890cd2146555ebc6.txt` verifies this host for the blog's OpenSEO project. Keep the file available at that exact root path; it contains the public IndexNow key, not a private credential.
+
+After deploying a real addition, content update, redirect or removal, submit the affected canonical URLs through IndexNow in the blog's OpenSEO project. Check the live URLs before submission and record the result. The key file alone does not automate submissions, and an accepted notification does not guarantee indexing. Google does not use IndexNow.
+
+Use the sitemap with accurate `lastmod` values for changes made before IndexNow was enabled. Do not resubmit unchanged pages or change article dates just to trigger a notification. See the [official IndexNow FAQ](https://www.indexnow.org/faq).

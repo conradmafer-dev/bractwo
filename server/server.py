@@ -2197,9 +2197,13 @@ def create_app(db_path="world.sqlite3", clock=None, google_auth_service=None):
         return _public_text_response(request,seo.robots_txt(seo_config),"text/plain")
     async def sitemap(request):
         return _public_text_response(request,seo.sitemap_xml(seo_config),"application/xml")
+    indexnow_key_file=web_dir/"feedf4e5396d4f7f890cd2146555ebc6.txt"
+    async def indexnow_key(request):
+        return _public_text_response(request,indexnow_key_file.read_text(encoding="utf-8"),"text/plain")
     app.router.add_get("/index.html",index_redirect)
     app.router.add_get("/robots.txt",robots)
     app.router.add_get("/sitemap.xml",sitemap)
+    app.router.add_get("/"+indexnow_key_file.name,indexnow_key)
     for page in seo.PUBLIC_PAGES:
         async def public_page(request,page=page):
             path=web_dir/page.template
