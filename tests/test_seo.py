@@ -238,6 +238,45 @@ class SEOHTTPTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(len(titles), len(seo.PUBLIC_PAGES))
         self.assertEqual(len(descriptions), len(seo.PUBLIC_PAGES))
 
+    async def test_official_video_data_matches_visible_players_in_every_language(self):
+        pages = [page for page in seo.PUBLIC_PAGES if page.video_group]
+        self.assertEqual({page.language for page in pages}, set(seo.PUBLIC_LANGUAGES))
+        for page in (*pages, seo.HOME_PAGE, seo.BLOG_PAGE):
+            with self.subTest(path=page.path):
+                response = await self.client.get(page.path)
+                self.assertEqual(response.status, 200)
+                source = await response.text()
+                document = Document(source)
+                graph = document.schemas[0]["@graph"]
+                videos = [item for item in graph if item["@type"] == "VideoObject"]
+                players = document.find("iframe")
+                self.assertEqual(len(videos), len(players))
+                if not page.video_group:
+                    self.assertFalse(videos)
+                    continue
+                self.assertTrue(videos)
+                article = next(item for item in graph if item["@type"] == page.article_kind)
+                self.assertEqual(article["video"], [{"@id": video["@id"]} for video in videos])
+                self.assertTrue(document.find("a", href="#official-videos"))
+                for video in videos:
+                    player = document.find("iframe", src=video["embedUrl"])[0]
+                    self.assertEqual(player["title"], video["name"])
+                    self.assertEqual(player["referrerpolicy"], "strict-origin-when-cross-origin")
+                    self.assertTrue(video["embedUrl"].startswith("https://www.youtube-nocookie.com/embed/"))
+                    self.assertTrue(video["thumbnailUrl"].startswith("https://i.ytimg.com/vi/"))
+                    self.assertTrue(document.find("figure", id=video["@id"].split("#")[-1]))
+                    self.assertTrue(document.find("time", datetime=video["uploadDate"]))
+                    self.assertTrue(document.find("a", href=video["author"]["url"]))
+                    self.assertIn(escape(video["description"]), source)
+                    self.assertNotEqual(video["author"], article["author"])
+                    self.assertNotEqual(video["uploadDate"][:10], page.modified_date)
+                    self.assertNotIn("contentUrl", video)
+                    self.assertEqual(video["isPartOf"]["@id"], article["@id"])
+        page = pages[0]
+        template = (ROOT / "web" / page.template).read_text()
+        with self.assertRaises(ValueError):
+            seo.render_page(template.replace("<!-- ARTICLE_VIDEOS -->", ""), seo.SEOConfig(), page)
+
     async def test_blog_index_collection_links_to_every_published_article(self):
         for language, index in seo.BLOG_INDEXES.items():
             published = seo.BLOG_ARTICLES_BY_LANGUAGE[language]

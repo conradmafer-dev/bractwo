@@ -30,6 +30,14 @@ Curated guide groups and short labels live in `PUBLIC_MENU_GROUPS` and `PUBLIC_M
 
 Dropdown navigation is separate from the existing `BreadcrumbList` structured data. It does not create another Search Console enhancement type or add new indexable URLs.
 
+## Official videos in guides
+
+`server/blog_video.py` holds verified video metadata and localized descriptions. A page's `video_group` connects the visible `<!-- ARTICLE_VIDEOS -->` section to its `VideoObject` nodes. Keep the marker in every translated template; the renderer refuses to emit a video-enabled page without its visible player section.
+
+The iframe `src` is present in server HTML, with native lazy loading and no autoplay. Video titles, source upload timestamps, durations, thumbnails and channel attribution describe the original publisher's material. The article modification date records the addition to the blog separately. Keep translations for headings, descriptions and navigation in all four languages.
+
+Use the player's URL as `embedUrl`. Do not put a YouTube watch page in `contentUrl`, invent a publication time or infer the audio language from an English title. These guide embeds supplement written articles; they are not dedicated watch pages and do not guarantee video indexing or a Google video result. See [Google's video guidance](https://developers.google.com/search/docs/appearance/video) and the [verified sources](blog-video-sources.md).
+
 ## Bing Webmaster Tools
 
 The home page includes the `msvalidate.01` meta tag used to verify this site in Bing Webmaster Tools. Preserve it when editing `web/index.html`; Google verification remains configured separately. Submit [the XML sitemap](https://bractwo.up.railway.app/sitemap.xml) in Bing Webmaster Tools and check its processing status and last read date.
