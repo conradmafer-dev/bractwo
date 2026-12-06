@@ -1,0 +1,132 @@
+{
+  "labels": {
+    "pl": {
+      "videos": "Oficjalne filmy", "skip": "Przejdź do filmu", "language": "Język opisu", "blog": "Blog MMO", "published": "Publikacja u źródła", "duration": "Czas", "original": "Tytuł oryginalny", "source": "Oficjalne źródło", "youtube": "Otwórz w YouTube", "watch_for": "Na co zwrócić uwagę", "context": "Kontekst materiału", "next": "Czytaj i oglądaj dalej", "version": "Opis przygotowaliśmy po polsku. Film pozostaje w oryginalnej wersji wydawcy; wybór języka strony nie zmienia jego dźwięku ani napisów.", "credit": "Film: {author}. Opis redakcyjny: Bractwo Krain.", "thumbnail": "Miniatura oficjalnego filmu: {title}"
+    },
+    "en": {
+      "videos": "Official videos", "skip": "Skip to video", "language": "Description language", "blog": "MMO Blog", "published": "Published by the source", "duration": "Length", "original": "Original title", "source": "Official source", "youtube": "Watch on YouTube", "watch_for": "What to look for", "context": "About this video", "next": "Read and watch next", "version": "Our description is in English. The video is the publisher's original version; changing the page language does not change its audio or captions.", "credit": "Video: {author}. Editorial description: Bractwo Krain.", "thumbnail": "Official video thumbnail: {title}"
+    },
+    "es": {
+      "videos": "Vídeos oficiales", "skip": "Ir al vídeo", "language": "Idioma de la descripción", "blog": "Blog MMO", "published": "Publicación en la fuente", "duration": "Duración", "original": "Título original", "source": "Fuente oficial", "youtube": "Ver en YouTube", "watch_for": "En qué fijarte", "context": "Contexto del vídeo", "next": "Sigue leyendo y viendo", "version": "La descripción está en español. El vídeo conserva la versión original del editor; cambiar el idioma de la página no cambia el audio ni los subtítulos.", "credit": "Vídeo: {author}. Descripción editorial: Bractwo Krain.", "thumbnail": "Miniatura del vídeo oficial: {title}"
+    },
+    "pt-BR": {
+      "videos": "Vídeos oficiais", "skip": "Ir para o vídeo", "language": "Idioma da descrição", "blog": "Blog MMO", "published": "Publicação na fonte", "duration": "Duração", "original": "Título original", "source": "Fonte oficial", "youtube": "Assistir no YouTube", "watch_for": "No que prestar atenção", "context": "Contexto do vídeo", "next": "Continue lendo e assistindo", "version": "A descrição está em português do Brasil. O vídeo mantém a versão original da editora; mudar o idioma da página não altera o áudio nem as legendas.", "credit": "Vídeo: {author}. Descrição editorial: Bractwo Krain.", "thumbnail": "Miniatura do vídeo oficial: {title}"
+    }
+  },
+  "videos": {
+    "runescape_return": {
+      "pl": {
+        "path": "/wideo/runescape-powrot-oficjalny-film",
+        "title": "Powrót do RuneScape — oficjalny film",
+        "description": "Obejrzyj oficjalny film RuneScape o powrocie do RS3: Remastered Journey, Adventure Guide i wskazówki dla nowych oraz wracających graczy.",
+        "context": "Materiał RuneScape z 2 grudnia 2026 przedstawia kierunek zmian dla osób zaczynających przygodę i wracających po przerwie. Ta strona skupia się na obejrzeniu oryginalnej prezentacji; pełne porównanie RuneScape 3 z Old School RuneScape znajdziesz w powiązanym poradniku.",
+        "watch_for": ["Zwróć uwagę na prezentację Remastered Journey i sposób wprowadzania gracza w przygodę.", "Przyjrzyj się Adventure Guide i temu, jak pomaga wybierać następne cele.", "Porównaj pokazany interfejs i tempo prezentacji z tym, czego oczekujesz po powrocie do RS3."],
+        "limits": "Film dotyczy RuneScape 3. Porównanie z OSRS znajdziesz w powiązanym poradniku. Sprawy dostępu do konta sprawdzaj w pomocy Jagex; przed powrotem zajrzyj również do aktualnych komunikatów gry.",
+        "guide_label": "RuneScape 3 czy OSRS? Porównanie i pierwsze kroki"
+      },
+      "en": {
+        "path": "/en/videos/runescape-returning-players-official-video",
+        "title": "Returning to RuneScape — official video",
+        "description": "Watch RuneScape's official return-to-RS3 video covering the Remastered Journey, Adventure Guide and guidance for new and returning players.",
+        "context": "Published by RuneScape on 2 December 2026, this video introduces the direction of changes for new players and those returning after a break. This page puts the original presentation first; our linked guide compares RuneScape 3 with Old School RuneScape in more detail.",
+        "watch_for": ["Look at the Remastered Journey presentation and how it introduces players to the adventure.", "Pay attention to the Adventure Guide and its approach to choosing your next goals.", "Compare the interface and pace shown with what you want from returning to RS3."],
+        "limits": "The video covers RuneScape 3. Our linked guide compares it with OSRS. Consult Jagex support about account access, and check the game's current announcements when planning your return.",
+        "guide_label": "RuneScape 3 or OSRS? Compare the games and get started"
+      },
+      "es": {
+        "path": "/es/videos/volver-a-runescape-video-oficial",
+        "title": "Volver a RuneScape — vídeo oficial",
+        "description": "Mira el vídeo oficial de RuneScape para volver a RS3: Remastered Journey, Adventure Guide y orientación para jugadores nuevos y veteranos.",
+        "context": "Este vídeo de RuneScape, publicado el 2 de diciembre de 2026, presenta la orientación de los cambios para quienes empiezan o vuelven después de una pausa. Aquí puedes ver la presentación original; la guía enlazada compara RuneScape 3 y Old School RuneScape con más detalle.",
+        "watch_for": ["Fíjate en la presentación de Remastered Journey y en cómo introduce al jugador en la aventura.", "Observa Adventure Guide y su forma de ayudarte a elegir los siguientes objetivos.", "Compara la interfaz y el ritmo que se muestran con lo que buscas al volver a RS3."],
+        "limits": "El vídeo trata sobre RuneScape 3. La guía enlazada lo compara con OSRS. Consulta la ayuda de Jagex sobre el acceso a tu cuenta y revisa los anuncios actuales del juego antes de volver.",
+        "guide_label": "¿RuneScape 3 u OSRS? Comparación y primeros pasos"
+      },
+      "pt-BR": {
+        "path": "/pt-br/videos/voltar-ao-runescape-video-oficial",
+        "title": "Voltar ao RuneScape — vídeo oficial",
+        "description": "Assista ao vídeo oficial de RuneScape para voltar ao RS3: Remastered Journey, Adventure Guide e orientações para jogadores novos e veteranos.",
+        "context": "Publicado pelo RuneScape em 2 de dezembro de 2026, este vídeo apresenta a direção das mudanças para quem está começando ou voltando depois de uma pausa. A página dá destaque à apresentação original; o guia relacionado compara RuneScape 3 e Old School RuneScape com mais detalhes.",
+        "watch_for": ["Observe a apresentação de Remastered Journey e como ela introduz o jogador à aventura.", "Preste atenção ao Adventure Guide e à maneira como ele ajuda a escolher os próximos objetivos.", "Compare a interface e o ritmo apresentados com o que você procura ao voltar ao RS3."],
+        "limits": "O vídeo é sobre RuneScape 3. O guia relacionado compara o jogo com OSRS. Consulte o suporte da Jagex sobre o acesso à sua conta e confira os anúncios atuais do jogo antes de voltar.",
+        "guide_label": "RuneScape 3 ou OSRS? Comparação e primeiros passos"
+      }
+    },
+    "vampir_carnage": {
+      "pl": {
+        "path": "/wideo/vampir-carnage-oficjalna-prezentacja",
+        "title": "VAMPIR: Carnage — oficjalna prezentacja",
+        "description": "Obejrzyj oficjalną prezentację Carnage w VAMPIR: wygląd klasy, broń palna i animacje walki dystansowej w krótkim filmie wydawcy.",
+        "context": "Carnage to propozycja dla osób zainteresowanych bronią palną i walką na dystans. Ten krótki materiał z oficjalnego globalnego kanału VAMPIR pozwala przyjrzeć się wizualnej stronie klasy przed wyborem postaci.",
+        "watch_for": ["Przyjrzyj się broni palnej i temu, jak wygląda sylwetka postaci podczas ataku.", "Sprawdź, czy efekty i animacje strzałów odpowiadają stylowi, którym chcesz grać.", "Następnie obejrzyj Akashę, aby porównać prezentację strzelca z walką w zwarciu."],
+        "limits": "To prezentacja z sierpnia 2026. Pokazuje wygląd i animacje, a nie aktualną skuteczność w PvE lub PvP. Nie wyciągaj z montażu wniosków o obrażeniach, zasięgu umiejętności czy przewadze nad innymi klasami; te informacje trzeba sprawdzić w obecnej wersji gry.",
+        "guide_label": "Porównaj wszystkie klasy VAMPIR w poradniku"
+      },
+      "en": {
+        "path": "/en/videos/vampir-carnage-official-class-showcase",
+        "title": "VAMPIR: Carnage — official class showcase",
+        "description": "Watch VAMPIR's official Carnage showcase: class design, firearms and ranged combat animations in a short video from the publisher.",
+        "context": "Carnage is an option for players interested in firearms and ranged combat. This short video from VAMPIR's official global channel lets you examine the class's visual presentation before choosing a character.",
+        "watch_for": ["Look at the firearms and the character's silhouette during attacks.", "Consider whether the firing effects and animations suit the style you want to play.", "Watch Akasha next to compare the ranged presentation with close combat."],
+        "limits": "This showcase was published in August 2026. It demonstrates design and animations, not current PvE or PvP performance. Do not infer damage, skill ranges or an advantage over other classes from the edit; check those details in the current game.",
+        "guide_label": "Compare all VAMPIR classes in our guide"
+      },
+      "es": {
+        "path": "/es/videos/vampir-carnage-presentacion-oficial",
+        "title": "VAMPIR: Carnage — presentación oficial",
+        "description": "Mira la presentación oficial de Carnage en VAMPIR: diseño de la clase, armas de fuego y animaciones de combate a distancia en un breve vídeo.",
+        "context": "Carnage es una opción para quienes buscan armas de fuego y combate a distancia. Este breve vídeo del canal global oficial de VAMPIR permite observar el aspecto de la clase antes de elegir personaje.",
+        "watch_for": ["Fíjate en las armas de fuego y en la silueta del personaje durante los ataques.", "Valora si los efectos y las animaciones de los disparos encajan con el estilo que buscas.", "Después mira a Akasha para comparar esta presentación a distancia con el combate cuerpo a cuerpo."],
+        "limits": "La presentación se publicó en agosto de 2026. Muestra diseño y animaciones, no el rendimiento actual en PvE o PvP. El montaje no permite deducir el daño, el alcance de las habilidades o una ventaja sobre otras clases; comprueba esos detalles en la versión actual del juego.",
+        "guide_label": "Compara todas las clases de VAMPIR en nuestra guía"
+      },
+      "pt-BR": {
+        "path": "/pt-br/videos/vampir-carnage-apresentacao-oficial",
+        "title": "VAMPIR: Carnage — apresentação oficial",
+        "description": "Assista à apresentação oficial de Carnage em VAMPIR: visual da classe, armas de fogo e animações de combate à distância em um vídeo curto.",
+        "context": "Carnage é uma opção para quem se interessa por armas de fogo e combate à distância. Este vídeo curto do canal global oficial de VAMPIR permite conhecer o visual da classe antes de escolher um personagem.",
+        "watch_for": ["Observe as armas de fogo e a silhueta do personagem durante os ataques.", "Veja se os efeitos e as animações dos disparos combinam com o estilo que você quer jogar.", "Depois assista à apresentação de Akasha para comparar o combate à distância com a luta corpo a corpo."],
+        "limits": "A apresentação foi publicada em agosto de 2026. Ela mostra o visual e as animações, não o desempenho atual no PvE ou no PvP. A edição não permite concluir quais são o dano, o alcance das habilidades ou a vantagem sobre outras classes; confira esses detalhes na versão atual do jogo.",
+        "guide_label": "Compare todas as classes de VAMPIR no nosso guia"
+      }
+    },
+    "vampir_akasha": {
+      "pl": {
+        "path": "/wideo/vampir-akasha-oficjalna-prezentacja",
+        "title": "VAMPIR: Akasha — oficjalna prezentacja",
+        "description": "Obejrzyj oficjalną prezentację Akashy w VAMPIR: tonfy z ostrzami, wygląd postaci i animacje walki w zwarciu w krótkim filmie wydawcy.",
+        "context": "Akasha pozwala przyjrzeć się innemu stylowi niż strzelec Carnage: walce w zwarciu z tonfami wyposażonymi w ostrza. Oryginalny film z globalnego kanału VAMPIR skupia się na wizualnej prezentacji tej klasy.",
+        "watch_for": ["Przyjrzyj się tonfom z ostrzami i ruchom postaci podczas ataków.", "Oceń czytelność animacji i efektów walki z bliska.", "Porównaj z prezentacją Carnage, jeśli wahasz się między walką w zwarciu a strzelaniem."],
+        "limits": "Materiał pochodzi z sierpnia 2026 i nie potwierdza aktualnej pozycji Akashy w PvP ani jej tempa rozwoju. Efekty w filmie nie zastępują opisu umiejętności. Szczegóły działania klasy i zmiany balansu sprawdź w obecnym kliencie oraz oficjalnych komunikatach.",
+        "guide_label": "Wybór klasy VAMPIR: porównanie PvE i PvP"
+      },
+      "en": {
+        "path": "/en/videos/vampir-akasha-official-class-showcase",
+        "title": "VAMPIR: Akasha — official class showcase",
+        "description": "Watch VAMPIR's official Akasha showcase: bladed tonfas, character design and close-combat animations in a short video from the publisher.",
+        "context": "Akasha offers a visual contrast with the ranged Carnage class: close combat with bladed tonfas. This original video from VAMPIR's global channel focuses on the class's appearance and combat presentation.",
+        "watch_for": ["Look at the bladed tonfas and the character's movements during attacks.", "Consider how clearly the close-combat animations and effects communicate the action.", "Compare the Carnage showcase if you are deciding between close combat and firearms."],
+        "limits": "Published in August 2026, this video does not establish Akasha's current PvP ranking or progression speed. Visual effects do not replace skill descriptions. Check the current client and official announcements for class mechanics and balance changes.",
+        "guide_label": "Choose a VAMPIR class: compare PvE and PvP playstyles"
+      },
+      "es": {
+        "path": "/es/videos/vampir-akasha-presentacion-oficial",
+        "title": "VAMPIR: Akasha — presentación oficial",
+        "description": "Mira la presentación oficial de Akasha en VAMPIR: tonfas con cuchillas, diseño del personaje y animaciones de combate cuerpo a cuerpo.",
+        "context": "Akasha presenta un estilo visual distinto al de Carnage: combate cuerpo a cuerpo con tonfas equipadas con cuchillas. El vídeo original del canal global de VAMPIR se centra en el aspecto y la presentación de esta clase.",
+        "watch_for": ["Observa las tonfas con cuchillas y los movimientos del personaje durante los ataques.", "Valora la claridad de las animaciones y los efectos del combate cercano.", "Compáralos con Carnage si dudas entre luchar cuerpo a cuerpo o usar armas de fuego."],
+        "limits": "Publicado en agosto de 2026, el vídeo no establece la posición actual de Akasha en PvP ni su velocidad de progresión. Los efectos visuales no sustituyen las descripciones de habilidades. Consulta el cliente actual y los anuncios oficiales para conocer las mecánicas y los cambios de equilibrio.",
+        "guide_label": "Elige clase en VAMPIR: compara estilos de PvE y PvP"
+      },
+      "pt-BR": {
+        "path": "/pt-br/videos/vampir-akasha-apresentacao-oficial",
+        "title": "VAMPIR: Akasha — apresentação oficial",
+        "description": "Assista à apresentação oficial de Akasha em VAMPIR: tonfas com lâminas, visual da personagem e animações de combate corpo a corpo.",
+        "context": "Akasha apresenta um contraste visual com Carnage: combate corpo a corpo com tonfas equipadas com lâminas. O vídeo original do canal global de VAMPIR destaca o visual e a apresentação de combate dessa classe.",
+        "watch_for": ["Observe as tonfas com lâminas e os movimentos da personagem durante os ataques.", "Avalie a clareza das animações e dos efeitos do combate de perto.", "Compare com a apresentação de Carnage se estiver em dúvida entre lutar corpo a corpo e usar armas de fogo."],
+        "limits": "Publicado em agosto de 2026, o vídeo não confirma a posição atual de Akasha no PvP nem sua velocidade de progressão. Os efeitos visuais não substituem as descrições das habilidades. Consulte o cliente atual e os anúncios oficiais para conhecer as mecânicas e as mudanças de balanceamento.",
+        "guide_label": "Escolha sua classe em VAMPIR: compare estilos de PvE e PvP"
+      }
+    }
+  }
+}

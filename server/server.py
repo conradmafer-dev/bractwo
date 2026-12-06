@@ -23,7 +23,7 @@ import time
 from aiohttp import web, WSMsgType
 try:
     from . import world_content as content
-    from . import seo, level_rules, world_levels
+    from . import seo, video_watch, level_rules, world_levels
     from . import comments
     from . import living_world, vertical_world, loot_tables, combat_rules, loot_content, hunt_content, discovery_rules
     from . import continent_world, adventure_content, expedition_content, terrain_detail, encounter_layout, starter_adventures
@@ -57,7 +57,7 @@ try:
     from . import progression_guide
 except ImportError:
     import world_content as content
-    import seo, level_rules, world_levels
+    import seo, video_watch, level_rules, world_levels
     import comments
     import living_world, vertical_world, loot_tables, combat_rules, loot_content, hunt_content, discovery_rules
     import continent_world, adventure_content, expedition_content, terrain_detail, encounter_layout, starter_adventures
@@ -2197,12 +2197,15 @@ def create_app(db_path="world.sqlite3", clock=None, google_auth_service=None):
         return _public_text_response(request,seo.robots_txt(seo_config),"text/plain")
     async def sitemap(request):
         return _public_text_response(request,seo.sitemap_xml(seo_config),"application/xml")
+    async def video_sitemap(request):
+        return _public_text_response(request,video_watch.video_sitemap(seo_config.origin),"application/xml")
     indexnow_key_file=web_dir/"feedf4e5396d4f7f890cd2146555ebc6.txt"
     async def indexnow_key(request):
         return _public_text_response(request,indexnow_key_file.read_text(encoding="utf-8"),"text/plain")
     app.router.add_get("/index.html",index_redirect)
     app.router.add_get("/robots.txt",robots)
     app.router.add_get("/sitemap.xml",sitemap)
+    app.router.add_get("/video-sitemap.xml",video_sitemap)
     app.router.add_get("/"+indexnow_key_file.name,indexnow_key)
     for page in seo.PUBLIC_PAGES:
         async def public_page(request,page=page):
@@ -2219,7 +2222,16 @@ def create_app(db_path="world.sqlite3", clock=None, google_auth_service=None):
                 raise web.HTTPMovedPermanently(location=request.rel_url.with_path(page.path,keep_query=True))
             app.router.add_get(page.path+"/",page_redirect)
             app.router.add_get(page.path+".html",page_redirect)
-    for filename in ("landing.css","guide.css","blog.css","comments.css","comments.js","public-header.css","public-header.js"):
+    for page in video_watch.PUBLISHED_WATCH_PAGES:
+        async def watch_page(request,page=page):
+            html=video_watch.render_watch_page(page,seo_config.origin,indexable=True)
+            return _public_text_response(request,html,language=page.language)
+        async def watch_redirect(request,page=page):
+            raise web.HTTPMovedPermanently(location=request.rel_url.with_path(page.path,keep_query=True))
+        app.router.add_get(page.path,watch_page)
+        app.router.add_get(page.path+"/",watch_redirect)
+        app.router.add_get(page.path+".html",watch_redirect)
+    for filename in ("landing.css","guide.css","blog.css","comments.css","comments.js","public-header.css","public-header.js","video-watch.css"):
         async def public_css(request,filename=filename):
             path=web_dir/filename
             if not path.is_file():
