@@ -38,6 +38,16 @@ The iframe `src` is present in server HTML, with native lazy loading and no auto
 
 Use the player's URL as `embedUrl`. Do not put a YouTube watch page in `contentUrl`, invent a publication time or infer the audio language from an English title. These guide embeds supplement written articles; they are not dedicated watch pages and do not guarantee video indexing or a Google video result. See [Google's video guidance](https://developers.google.com/search/docs/appearance/video) and the [verified sources](blog-video-sources.md).
 
+## Dedicated video pages
+
+The RuneScape watch-page pilot was authorized on 6 December 2026 and publishes one official video in all four languages. `server/video_watch.py` separates the twelve-page editorial catalog (`WATCH_PAGES`) from the approved production subset (`PUBLISHED_WATCH_PAGES`). Production routing, article/index discovery links and `/video-sitemap.xml` use only that subset; the two VAMPIR showcases remain local previews and return 404 publicly.
+
+Every published watch page has one prominent eager iframe and one matching VideoObject as its main entity, with a self-canonical, reciprocal language alternates and original publisher metadata. Localized page descriptions do not imply translated audio. Keep these pages separate from the existing guides and preserve the guides' canonicals and supplemental embeds.
+
+`robots.txt` advertises both the existing general sitemap and the separate video sitemap. Do not copy the full draft map from the preview into production, change old article dates for navigation-only links, or enable indexable preview responses. Add a video only as a complete four-language group after editorial review and the required publication authorization.
+
+Before release run `python -m unittest tests.test_video_watch_prototype tests.test_video_watch_published tests.test_seo` and `git diff --check`. After deployment inspect all four live watch URLs, their source-guide/index links, robots.txt and the video sitemap. Google indexing remains a separate observation after publication. See [the watch-page documentation](video-watch-prototype.md).
+
 ## Bing Webmaster Tools
 
 The home page includes the `msvalidate.01` meta tag used to verify this site in Bing Webmaster Tools. Preserve it when editing `web/index.html`; Google verification remains configured separately. Submit [the XML sitemap](https://bractwo.up.railway.app/sitemap.xml) in Bing Webmaster Tools and check its processing status and last read date.

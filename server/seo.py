@@ -866,7 +866,7 @@ def public_header(page):
 </header>'''
 
 
-def render_page(template, config, page):
+def render_page(template, config, page, *, include_watch_links=True):
     """Use the same document for visitors, previews and search engine crawlers."""
     if page.video_group and template.count(VIDEO_MARKER) != 1:
         raise ValueError(f"Missing visible video section for {page.path}")
@@ -877,6 +877,22 @@ def render_page(template, config, page):
         latest_label = PUBLIC_LANGUAGES[page.language].latest_label
         latest_link = f'<p class="blog-latest"><a href="{blog_path}">{latest_label}</a></p>\n'
         html = html.replace("</article>", latest_link + "</article>", 1)
+    if include_watch_links:
+        if __package__:
+            from .video_watch import discovery_links_for
+        else:
+            from video_watch import discovery_links_for
+        watch_links = discovery_links_for(page)
+        if watch_links:
+            if page.path == blog_path:
+                # Place the short video section before the article lists.
+                marker = '<section class="blog-list"'
+                if marker in html:
+                    html = html.replace(marker, watch_links + "\n" + marker, 1)
+                else:
+                    html = html.replace("</main>", watch_links + "</main>", 1)
+            else:
+                html = html.replace("</article>", watch_links + "</article>", 1)
     if HEADER_MARKER in html:
         html = html.replace(HEADER_MARKER, public_header(page), 1)
         assets = ('  <link rel="stylesheet" href="/public-header.css?v=20261205">\n'
@@ -889,7 +905,8 @@ def robots_txt(config):
     # Technical endpoints send X-Robots-Tag: noindex. Crawlers must be allowed
     # to fetch that header; Disallow alone can leave their URLs in the index.
     return ("User-agent: *\nAllow: /\n\n"
-            f"Sitemap: {config.origin}/sitemap.xml\n")
+            f"Sitemap: {config.origin}/sitemap.xml\n"
+            f"Sitemap: {config.origin}/video-sitemap.xml\n")
 
 
 def sitemap_xml(config):
