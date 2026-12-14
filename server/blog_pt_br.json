@@ -15,7 +15,7 @@
     "name": "Blog MMO em português",
     "title": "Blog MMO em português — notícias e guias de MMORPG | Bractwo Krain",
     "description": "Guias e notícias de MMORPG em português do Brasil. Conheça as classes e os requisitos de VAMPIR, os plugins de RuneScape 3 e Old School RuneScape.",
-    "modified_date": "2026-11-28"
+    "modified_date": "2026-12-14"
   },
   "/blog/vampir-swiat-klasy-mechaniki": {
     "title": "Melhor classe no VAMPIR para PvE e PvP | best class in vampir",
@@ -93,5 +93,16 @@
     "card_description": "O novo MMORPG da Jagex começa em Ashenfall. Veja o cenário confirmado e o que se sabe sobre o lançamento e os testes.",
     "path": "/pt-br/blog/runescape-4-anuncio-ashenfall-lancamento",
     "modified_date": "2026-11-26"
+  },
+  "/blog/vampir-snowflake-karty-nagrody-grudzien-2026": {
+    "path": "/pt-br/blog/vampir-snowflake-cartas-recompensas-dezembro-2026",
+    "title": "VAMPIR Snowflake 2026: bilhetes e recompensas do evento",
+    "description": "Guia Snowflake de VAMPIR: 30 bilhetes em sete dias, mais 20 nas missões, sorteios e prazos. Evento até 22 de dezembro, às 16h59 de Brasília.",
+    "name": "VAMPIR Snowflake 2026: como conseguir cartas e resgatar recompensas",
+    "category": "VAMPIR · Guia de evento",
+    "image_alt": "Personagens de VAMPIR sob uma lua vermelha — arte promocional da Netmarble",
+    "card_kicker": "VAMPIR · Snowflake 2026",
+    "card_description": "Veja como conseguir bilhetes, resgatar recompensas e acompanhar os prazos do Snowflake nos servidores NA, EU e SEA.",
+    "modified_date": "2026-12-14"
   }
 }

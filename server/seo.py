@@ -109,7 +109,7 @@ BLOG_PAGE = PublicPage(
     "Blog MMO — poradniki i aktualności MMORPG | Bractwo Krain",
     "Nowe wiadomości MMORPG: WoW Forever, Albion Online, AION 2 i VAMPIR. Aktualizacje z oficjalnych źródeł, daty komunikatów i praktyczne poradniki.",
     "Blog MMO — aktualności MMORPG i poradniki",
-    modified_date="2026-11-28",
+    modified_date="2026-12-14",
 )
 BLOG_ARTICLES = (
     PublicPage(
@@ -166,6 +166,20 @@ BLOG_ARTICLES = (
     ),
 )
 NEWS_ARTICLES = (
+    PublicPage(
+        "/blog/vampir-snowflake-karty-nagrody-grudzien-2026",
+        "blog/vampir-snowflake-karty-nagrody-grudzien-2026.html",
+        "VAMPIR Snowflake 2026: karty, nagrody i terminy",
+        "Jak zdobyć 30 biletów za logowanie i 20 z misji w VAMPIR Snowflake? Sprawdź nagrody, reset EU oraz terminy zużycia kart i skrzyń w grudniu 2026.",
+        "VAMPIR Snowflake 2026: jak zdobyć karty i odebrać nagrody",
+        published_date="2026-12-14", modified_date="2026-12-14",
+        category="VAMPIR · Poradnik wydarzenia", article_kind="Article",
+        image=PageImage(
+            "/assets/blog/vampir-premiera-polska-pc-android-1200.webp",
+            "Bohaterowie VAMPIR na tle czerwonego księżyca — grafika promocyjna Netmarble",
+            1200, 630,
+        ),
+    ),
     PublicPage(
         "/blog/gry-mmorpg-na-telefon-android", "blog/gry-mmorpg-na-telefon-android.html",
         "MMORPG na Androida — 4 gry na telefon, także po polsku",

@@ -1,5 +1,9 @@
 # Blog image assets
 
+## VAMPIR Snowflake guide — 2026-12-14
+
+The Polish, English, Spanish and Brazilian Portuguese Snowflake event guides reuse the existing Netmarble promotional artwork `vampir-premiera-polska-pc-android-1200.webp` (1200×630) and its 640-pixel index variant. Each localized caption credits Netmarble and explains that this is general VAMPIR artwork, not the Snowflake board or its rewards. The original source and image treatment remain documented in the launch-artwork entry below. No new or altered image is introduced.
+
 ## AION 2 World Market announcement — 2026-11-22
 
 The new Polish and English World Market articles use the official NC artwork attached to the 21 November 2026 announcement. It shows the AION 2 logo over a village with wooden buildings and autumn trees, not the trading interface. The image was downloaded and visually inspected on 22 November. The original 800×450 PNG was encoded as lossless WebP with no crop, resampling or retouching; decoded RGBA pixels match the original byte-for-byte. This is attributed publisher artwork, not original or public-domain artwork.
